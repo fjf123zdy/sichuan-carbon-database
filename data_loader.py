@@ -8,8 +8,12 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 
-# 数据目录（相对于本文件的上级目录）
-DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "数据集")
+# 数据目录：优先使用同仓库内的 data/ 目录（用于云端部署），
+# 若不存在则回退到本地 ../数据集/ 目录（用于本地开发）
+_base = os.path.dirname(os.path.abspath(__file__))
+_repo_data = os.path.join(_base, "data")
+_local_data = os.path.join(_base, "..", "数据集")
+DATA_DIR = _repo_data if os.path.isdir(_repo_data) else _local_data
 
 
 def _path(filename: str) -> str:

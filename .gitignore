@@ -15,9 +15,8 @@ __pycache__/
 .AppleDouble
 .LSOverride
 
-# 数据文件（大文件不上传到 GitHub）
-../数据集/*.xls
-../数据集/*.xlsx
+# 本地原始数据目录（不上传到 GitHub，使用 data/ 目录代替）
+../数据集/
 
 # IDE
 .vscode/
